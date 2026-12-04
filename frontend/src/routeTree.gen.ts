@@ -10,128 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DemoStartServerFuncsRouteImport } from './routes/demo/start.server-funcs'
-import { Route as DemoStartApiRequestRouteImport } from './routes/demo/start.api-request'
-import { Route as DemoApiNamesRouteImport } from './routes/demo/api.names'
-import { Route as DemoStartSsrIndexRouteImport } from './routes/demo/start.ssr.index'
-import { Route as DemoStartSsrSpaModeRouteImport } from './routes/demo/start.ssr.spa-mode'
-import { Route as DemoStartSsrFullSsrRouteImport } from './routes/demo/start.ssr.full-ssr'
-import { Route as DemoStartSsrDataOnlyRouteImport } from './routes/demo/start.ssr.data-only'
+import { Route as BooksForKidsRouteImport } from './routes/books-for-kids'
+import { Route as BooksForParentsRouteImport } from './routes/books-for-parents'
+import { Route as DailyExercisesRouteImport } from './routes/daily-exercises'
+import { Route as DailyShoppingRouteImport } from './routes/daily-shopping'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as HealthRouteImport } from './routes/health'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PersonalImprovementsRouteImport } from './routes/personal-improvements'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartServerFuncsRoute = DemoStartServerFuncsRouteImport.update({
-  id: '/demo/start/server-funcs',
-  path: '/demo/start/server-funcs',
+const BooksForKidsRoute = BooksForKidsRouteImport.update({
+  id: '/books-for-kids',
+  path: '/books-for-kids',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartApiRequestRoute = DemoStartApiRequestRouteImport.update({
-  id: '/demo/start/api-request',
-  path: '/demo/start/api-request',
+const BooksForParentsRoute = BooksForParentsRouteImport.update({
+  id: '/books-for-parents',
+  path: '/books-for-parents',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoApiNamesRoute = DemoApiNamesRouteImport.update({
-  id: '/demo/api/names',
-  path: '/demo/api/names',
+const DailyExercisesRoute = DailyExercisesRouteImport.update({
+  id: '/daily-exercises',
+  path: '/daily-exercises',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartSsrIndexRoute = DemoStartSsrIndexRouteImport.update({
-  id: '/demo/start/ssr/',
-  path: '/demo/start/ssr/',
+const DailyShoppingRoute = DailyShoppingRouteImport.update({
+  id: '/daily-shopping',
+  path: '/daily-shopping',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartSsrSpaModeRoute = DemoStartSsrSpaModeRouteImport.update({
-  id: '/demo/start/ssr/spa-mode',
-  path: '/demo/start/ssr/spa-mode',
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartSsrFullSsrRoute = DemoStartSsrFullSsrRouteImport.update({
-  id: '/demo/start/ssr/full-ssr',
-  path: '/demo/start/ssr/full-ssr',
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartSsrDataOnlyRoute = DemoStartSsrDataOnlyRouteImport.update({
-  id: '/demo/start/ssr/data-only',
-  path: '/demo/start/ssr/data-only',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalImprovementsRoute = PersonalImprovementsRouteImport.update({
+  id: '/personal-improvements',
+  path: '/personal-improvements',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr': typeof DemoStartSsrIndexRoute
+  '/books-for-kids': typeof BooksForKidsRoute
+  '/books-for-parents': typeof BooksForParentsRoute
+  '/daily-exercises': typeof DailyExercisesRoute
+  '/daily-shopping': typeof DailyShoppingRoute
+  '/games': typeof GamesRoute
+  '/health': typeof HealthRoute
+  '/login': typeof LoginRoute
+  '/personal-improvements': typeof PersonalImprovementsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr': typeof DemoStartSsrIndexRoute
+  '/books-for-kids': typeof BooksForKidsRoute
+  '/books-for-parents': typeof BooksForParentsRoute
+  '/daily-exercises': typeof DailyExercisesRoute
+  '/daily-shopping': typeof DailyShoppingRoute
+  '/games': typeof GamesRoute
+  '/health': typeof HealthRoute
+  '/login': typeof LoginRoute
+  '/personal-improvements': typeof PersonalImprovementsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr/': typeof DemoStartSsrIndexRoute
+  '/books-for-kids': typeof BooksForKidsRoute
+  '/books-for-parents': typeof BooksForParentsRoute
+  '/daily-exercises': typeof DailyExercisesRoute
+  '/daily-shopping': typeof DailyShoppingRoute
+  '/games': typeof GamesRoute
+  '/health': typeof HealthRoute
+  '/login': typeof LoginRoute
+  '/personal-improvements': typeof PersonalImprovementsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/demo/api/names'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr'
+    | '/books-for-kids'
+    | '/books-for-parents'
+    | '/daily-exercises'
+    | '/daily-shopping'
+    | '/games'
+    | '/health'
+    | '/login'
+    | '/personal-improvements'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/demo/api/names'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr'
+    | '/books-for-kids'
+    | '/books-for-parents'
+    | '/daily-exercises'
+    | '/daily-shopping'
+    | '/games'
+    | '/health'
+    | '/login'
+    | '/personal-improvements'
   id:
     | '__root__'
     | '/'
-    | '/demo/api/names'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr/'
+    | '/books-for-kids'
+    | '/books-for-parents'
+    | '/daily-exercises'
+    | '/daily-shopping'
+    | '/games'
+    | '/health'
+    | '/login'
+    | '/personal-improvements'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DemoApiNamesRoute: typeof DemoApiNamesRoute
-  DemoStartApiRequestRoute: typeof DemoStartApiRequestRoute
-  DemoStartServerFuncsRoute: typeof DemoStartServerFuncsRoute
-  DemoStartSsrDataOnlyRoute: typeof DemoStartSsrDataOnlyRoute
-  DemoStartSsrFullSsrRoute: typeof DemoStartSsrFullSsrRoute
-  DemoStartSsrSpaModeRoute: typeof DemoStartSsrSpaModeRoute
-  DemoStartSsrIndexRoute: typeof DemoStartSsrIndexRoute
+  BooksForKidsRoute: typeof BooksForKidsRoute
+  BooksForParentsRoute: typeof BooksForParentsRoute
+  DailyExercisesRoute: typeof DailyExercisesRoute
+  DailyShoppingRoute: typeof DailyShoppingRoute
+  GamesRoute: typeof GamesRoute
+  HealthRoute: typeof HealthRoute
+  LoginRoute: typeof LoginRoute
+  PersonalImprovementsRoute: typeof PersonalImprovementsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -143,53 +156,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/server-funcs': {
-      id: '/demo/start/server-funcs'
-      path: '/demo/start/server-funcs'
-      fullPath: '/demo/start/server-funcs'
-      preLoaderRoute: typeof DemoStartServerFuncsRouteImport
+    '/books-for-kids': {
+      id: '/books-for-kids'
+      path: '/books-for-kids'
+      fullPath: '/books-for-kids'
+      preLoaderRoute: typeof BooksForKidsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/api-request': {
-      id: '/demo/start/api-request'
-      path: '/demo/start/api-request'
-      fullPath: '/demo/start/api-request'
-      preLoaderRoute: typeof DemoStartApiRequestRouteImport
+    '/books-for-parents': {
+      id: '/books-for-parents'
+      path: '/books-for-parents'
+      fullPath: '/books-for-parents'
+      preLoaderRoute: typeof BooksForParentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/api/names': {
-      id: '/demo/api/names'
-      path: '/demo/api/names'
-      fullPath: '/demo/api/names'
-      preLoaderRoute: typeof DemoApiNamesRouteImport
+    '/daily-exercises': {
+      id: '/daily-exercises'
+      path: '/daily-exercises'
+      fullPath: '/daily-exercises'
+      preLoaderRoute: typeof DailyExercisesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/ssr/': {
-      id: '/demo/start/ssr/'
-      path: '/demo/start/ssr'
-      fullPath: '/demo/start/ssr'
-      preLoaderRoute: typeof DemoStartSsrIndexRouteImport
+    '/daily-shopping': {
+      id: '/daily-shopping'
+      path: '/daily-shopping'
+      fullPath: '/daily-shopping'
+      preLoaderRoute: typeof DailyShoppingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/ssr/spa-mode': {
-      id: '/demo/start/ssr/spa-mode'
-      path: '/demo/start/ssr/spa-mode'
-      fullPath: '/demo/start/ssr/spa-mode'
-      preLoaderRoute: typeof DemoStartSsrSpaModeRouteImport
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/ssr/full-ssr': {
-      id: '/demo/start/ssr/full-ssr'
-      path: '/demo/start/ssr/full-ssr'
-      fullPath: '/demo/start/ssr/full-ssr'
-      preLoaderRoute: typeof DemoStartSsrFullSsrRouteImport
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/ssr/data-only': {
-      id: '/demo/start/ssr/data-only'
-      path: '/demo/start/ssr/data-only'
-      fullPath: '/demo/start/ssr/data-only'
-      preLoaderRoute: typeof DemoStartSsrDataOnlyRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal-improvements': {
+      id: '/personal-improvements'
+      path: '/personal-improvements'
+      fullPath: '/personal-improvements'
+      preLoaderRoute: typeof PersonalImprovementsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -197,13 +217,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DemoApiNamesRoute: DemoApiNamesRoute,
-  DemoStartApiRequestRoute: DemoStartApiRequestRoute,
-  DemoStartServerFuncsRoute: DemoStartServerFuncsRoute,
-  DemoStartSsrDataOnlyRoute: DemoStartSsrDataOnlyRoute,
-  DemoStartSsrFullSsrRoute: DemoStartSsrFullSsrRoute,
-  DemoStartSsrSpaModeRoute: DemoStartSsrSpaModeRoute,
-  DemoStartSsrIndexRoute: DemoStartSsrIndexRoute,
+  BooksForKidsRoute: BooksForKidsRoute,
+  BooksForParentsRoute: BooksForParentsRoute,
+  DailyExercisesRoute: DailyExercisesRoute,
+  DailyShoppingRoute: DailyShoppingRoute,
+  GamesRoute: GamesRoute,
+  HealthRoute: HealthRoute,
+  LoginRoute: LoginRoute,
+  PersonalImprovementsRoute: PersonalImprovementsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
