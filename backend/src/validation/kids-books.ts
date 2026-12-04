@@ -5,7 +5,7 @@ export const createBooksForKidsSchema = z.object({
     name: z.string(),
     author: z.string(),
     summary: z.string(),
-}).extend(createTimestampsSchema)
+})
 
 export const updateBooksForKidsSchema = createBooksForKidsSchema.partial()
 

@@ -17,7 +17,7 @@ const dailyShoppingRouter = new Hono()
 
 
 dailyShoppingRouter.post(
-  "/daily-shopping",
+  "/",
   zValidator("json", createDailyShoppingSchema),
   async (c) => {
     try {
@@ -37,7 +37,7 @@ dailyShoppingRouter.post(
 )
 
 
-dailyShoppingRouter.get("/daily-shopping", async (c) => {
+dailyShoppingRouter.get("/", async (c) => {
   try {
     const result = await dailyShoppingController.getAllShopping()
     return c.json(result as ApiResponse<DailyShopping[]>)

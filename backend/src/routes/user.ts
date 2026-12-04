@@ -17,7 +17,7 @@ const userRouter = new Hono()
 
 
 userRouter.post(
-  "/users",
+  "/",
   zValidator("json", createUserSchema),
   async (c) => {
     try {
@@ -37,20 +37,36 @@ userRouter.post(
 )
 
 
-userRouter.get("/users", async (c) => {
-  try {
+userRouter.get("/", async (c) => {
+ /*  try {
     const result = await userController.getAllUsers()
     return c.json(result as ApiResponse<User[]>)
   } catch (error) {
+     console.error("Database error:", error?.cause || error);
     return c.json(
       {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: error instanceof Error ? error.cause?.message : "Unknown error",
       } as ApiResponse<null>,
       500
     )
-  }
-})
+  } */
+try {
+  const result = await userController.getAllUsers();
+  return c.json(result as ApiResponse<User[]>);
+} catch (error: any) {
+  // Log the full error object and message
+  console.error("🧠 Full Drizzle error object:", error);
+  console.error("💡 Error message:", error.message);
+  if (error.cause) console.error("💡 Error cause:", error.cause);
+
+  return c.json({
+    success: false,
+    // Send the real message for debugging
+    error: error.message || "Unknown error",
+  } as ApiResponse<null>, 500);
+}
+  })
 
 
 userRouter.get(

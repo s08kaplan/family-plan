@@ -14,7 +14,7 @@ export const createUserSchema = z.object({
     .trim(),
   image: z.string().trim(),
   role: z.string().trim(),
-}).extend(createTimestampsSchema);
+})
 
 export const updateUserSchema = createUserSchema.partial()
 

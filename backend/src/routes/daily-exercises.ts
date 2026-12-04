@@ -17,7 +17,7 @@ const dailyExercisesRouter = new Hono()
 
 
 dailyExercisesRouter.post(
-  "/daily-exercises",
+  "/",
   zValidator("json", createDailyExercisesSchema),
   async (c) => {
     try {
@@ -37,7 +37,7 @@ dailyExercisesRouter.post(
 )
 
 
-dailyExercisesRouter.get("/daily-exercises", async (c) => {
+dailyExercisesRouter.get("/", async (c) => {
   try {
     const result = await dailyExercisesController.getAllExercises()
     return c.json(result as ApiResponse<DailyExercises[]>)

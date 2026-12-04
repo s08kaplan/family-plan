@@ -6,7 +6,7 @@ export const createGamesSchema = z.object({
     target: z.string(),
     description: z.string(),
     appropriateAge: z.number().positive(),
-}).extend(createTimestampsSchema)
+})
 
 export const updateGamesSchema = createGamesSchema.partial()
 

@@ -11,7 +11,7 @@ export const createDailyExercisesSchema = z.object({
   /*     effectedBodyParts: z.enum(effectedPartsValues),
    */
   effectedBodyParts: z.array(z.enum(effectedPartsValues)).min(1, "At least one body part is required"),
-}).extend(createTimestampsSchema);
+})
 
 export const updateDailyExercisesSchema  = createDailyExercisesSchema.partial()
 

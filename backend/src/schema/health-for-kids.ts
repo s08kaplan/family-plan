@@ -4,7 +4,7 @@ import { users } from "./user.js";
 
 export const kidsHealth = pgTable("kids_health", {
   id: uuid().primaryKey().defaultRandom(),
-  userId: integer("user_id")
+  userId: uuid("user_id")
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
   lastHospitalVisit: date("last_hospital_visit").notNull(),

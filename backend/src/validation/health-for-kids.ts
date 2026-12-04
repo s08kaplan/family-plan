@@ -8,7 +8,6 @@ export const createKidsHealthSchema = z
     diagnoses: z.array(z.string()).default([]),
     medicines: z.array(z.string()).default([]),
   })
-  .extend(createTimestampsSchema);
 
 export const updateKidsHealthSchema = createKidsHealthSchema.partial();
 

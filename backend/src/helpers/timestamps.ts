@@ -1,7 +1,7 @@
 import { timestamp } from "drizzle-orm/pg-core";
 
 export const timestamps = {
-    created_at: timestamp().defaultNow().notNull(),
-    updated_at: timestamp(),
-    deleted_at: timestamp()
-}
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at"),
+};

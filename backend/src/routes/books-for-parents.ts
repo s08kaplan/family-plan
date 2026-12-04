@@ -17,7 +17,7 @@ const parentsBooksRouter = new Hono()
 
 
 parentsBooksRouter.post(
-  "/books-for-parents",
+  "/",
   zValidator("json", createBooksForParentsSchema),
   async (c) => {
     try {
@@ -37,7 +37,7 @@ parentsBooksRouter.post(
 )
 
 
-parentsBooksRouter.get("/books-for-parents", async (c) => {
+parentsBooksRouter.get("/", async (c) => {
   try {
     const result = await parentsBooksController.getAllBooks()
     return c.json(result as ApiResponse<BooksForParents[]>)

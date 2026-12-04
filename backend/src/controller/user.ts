@@ -18,6 +18,8 @@ export const createUser = async (data: CreateUserRequest): Promise<ApiResponse<U
         password: hashedPassword,
         image: data.image || null,
         role: data.role || "user",
+        createdAt: new Date(),
+        updatedAt: new Date(),
       })
       .returning();
 
@@ -60,7 +62,6 @@ export const updateUserById = async (
       updateData.password = await bcrypt.hash(data.password, 16)
     }
 
-    updateData.updated_at = new Date()
 
     const result = await db
       .update(users)
